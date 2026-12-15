@@ -1,0 +1,7 @@
+-- Migrasi database dibuat bertahap:
+--   0001_ppdb.sql  : pengaturan PPDB, tabel pendaftaran, RLS, bucket dokumen (Tahap 4)
+--   0002_admin.sql : admin, siswa, konten (profil, guru, program, fasilitas, kurikulum, berita,
+--                    galeri), policy dokumen PPDB untuk admin, dan contoh data siswa (Tahap 5)
+--   0003_grants.sql: izin tabel untuk service_role (WAJIB setelah 0001 dan 0002)
+--
+-- Jalankan berurutan di Supabase Dashboard > SQL Editor. Panduan lengkap: docs/PANDUAN-SUPABASE.md

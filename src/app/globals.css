@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/inter";
+
+/* ============================================================
+   DESIGN TOKENS - RA Islamic Cendekia Bojonegoro (PRD bab 4 & 10)
+   Ubah warna/font di sini; seluruh website ikut berubah.
+   ============================================================ */
+@theme {
+  --color-forest: #244b3a;
+  --color-forest-deep: #183226;
+  --color-forest-soft: #3a6652;
+  --color-sage: #a9bda8;
+  --color-sage-light: #dce6da;
+  --color-ivory: #f7f5ef;
+  --color-sand: #e9e2d5;
+  --color-gold: #b99a5b;
+  --color-gold-deep: #7d652f;
+  --color-charcoal: #26312b;
+  --color-ink-soft: #55635b;
+  --color-danger: #a33a2f;
+  --color-warn: #8a5a12;
+
+  --font-heading: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --shadow-soft: 0 1px 2px rgb(36 75 58 / 0.06), 0 8px 24px -8px rgb(36 75 58 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(36 75 58 / 0.06), 0 16px 36px -10px rgb(36 75 58 / 0.22);
+
+  --animate-fade-up: fade-up 0.55s var(--ease-soft) both;
+  --animate-fade-in: fade-in 0.4s var(--ease-soft) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--color-sage); color: var(--color-forest-deep); }
+}
+
+@layer components {
+  /* Pola bintang bersudut delapan (terinspirasi bentuk geometris logo) */
+  .bg-star {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23b99a5b' stroke-opacity='.22' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/svg%3E");
+    background-size: 72px 72px;
+  }
+  .bg-star-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/svg%3E");
+    background-size: 72px 72px;
+  }
+
+  /* Scroll reveal: hanya aktif bila JavaScript berjalan (class "js" di <html>) */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s var(--ease-soft), transform 0.5s var(--ease-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .page-enter { animation: fade-in 0.3s var(--ease-soft) both; }
+  .stagger > * { animation: fade-up 0.6s var(--ease-soft) both; }
+  .stagger > *:nth-child(1) { animation-delay: 60ms; }
+  .stagger > *:nth-child(2) { animation-delay: 140ms; }
+  .stagger > *:nth-child(3) { animation-delay: 220ms; }
+  .stagger > *:nth-child(4) { animation-delay: 300ms; }
+  .stagger > *:nth-child(5) { animation-delay: 380ms; }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s var(--ease-soft);
+  }
+  .link-underline:hover { background-size: 100% 1.5px; }
+}
+
+/* Hormati preferensi reduced motion (PRD 10.2) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Animasi Tahap 2 ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.3333%); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.45); }
+  70%, 100% { box-shadow: 0 0 0 16px rgb(37 211 102 / 0); }
+}
+.marquee-track { animation: marquee 38s linear infinite; }
+.anim-float { animation: float-slow 9s ease-in-out infinite; }
+.anim-spin-slow { animation: spin-slow 120s linear infinite; }
+.anim-kenburns { animation: kenburns 22s ease-in-out infinite alternate; }
+.anim-pulse-ring { animation: pulse-ring 2.8s ease-out infinite; }
+
+.photo-zoom img { transition: transform 0.9s var(--ease-soft); }
+.photo-zoom:hover img { transform: scale(1.04); }
+
+/* ---------- Animasi nomor misi (halaman Visi dan Misi) ---------- */
+/* Angka menyembul dari bawah dalam topeng; garis emas tumbuh setelahnya. */
+@keyframes mission-num-rise {
+  from { transform: translateY(70%); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes mission-line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes mission-star-pop {
+  0% { transform: scale(0) rotate(-90deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.mission-row .mission-num {
+  display: block;
+  /* Topeng hanya ke bawah (untuk animasi naik), samping tetap tampil penuh. */
+  clip-path: inset(-100% -100% 0 -100%);
+}
+/* Cadangan tanpa JavaScript: angka tetap tampil. */
+.mission-num > span {
+  opacity: 1;
+}
+.js .mission-row.is-visible .mission-num > span {
+  animation: mission-num-rise 0.7s var(--ease-soft) both;
+  animation-delay: var(--mission-delay, 0ms);
+}
+.js .mission-row:not(.is-visible) .mission-num > span {
+  opacity: 0;
+}
+.js .mission-row.is-visible .mission-rule {
+  transform-origin: left;
+  animation: mission-line-grow 0.6s var(--ease-soft) both;
+  animation-delay: calc(var(--mission-delay, 0ms) + 260ms);
+}
+.js .mission-row:not(.is-visible) .mission-rule {
+  transform: scaleX(0);
+}
+.mission-row .mission-star {
+  opacity: 0;
+}
+.js .mission-row.is-visible .mission-star {
+  animation: mission-star-pop 0.5s var(--ease-soft) both;
+  animation-delay: calc(var(--mission-delay, 0ms) + 420ms);
+}
+.mission-row .mission-text {
+  transition: transform 0.45s var(--ease-soft);
+}
+.mission-row:hover .mission-text {
+  transform: translateX(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .anim-float, .anim-spin-slow, .anim-kenburns, .anim-pulse-ring { animation: none !important; }
+  .js .mission-row .mission-num > span { opacity: 1 !important; animation: none !important; }
+  .js .mission-row .mission-rule { transform: none !important; animation: none !important; }
+  .js .mission-row .mission-star { opacity: 1 !important; animation: none !important; }
+}
